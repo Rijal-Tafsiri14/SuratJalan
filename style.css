@@ -1,0 +1,163 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: linear-gradient(135deg, #f0f4ff, #fefefe);
+  color: #333;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #2c3e50;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.form-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  border-left: 6px solid #3498db;
+}
+
+input, select, textarea {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: calc(100% - 20px);
+  transition: border 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border: 1px solid #3498db;
+  outline: none;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.6);
+}
+
+button {
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background 0.3s;
+  margin: 4px;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #fdfdfd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+th {
+  background: #3498db;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background: #f7faff;
+}
+
+tr:hover {
+  background: #eaf3ff;
+}
+
+.print-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #3498db;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #3498db, #5dade2);
+  color: white;
+  border-radius: 8px;
+}
+
+.print-header .logo {
+  flex: 1;
+  text-align: left;
+}
+
+.print-header .logo img {
+  height: 50px;
+  width: auto;
+}
+
+.print-header .title {
+  flex: 2;
+  text-align: center;
+}
+
+.print-header .title h2 {
+  margin: 0;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.print-header .date {
+  flex: 1;
+  text-align: right;
+  font-size: 0.9em;
+}
+
+.signature {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+  font-weight: bold;
+}
+
+.signature div {
+  width: 40%;
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #000;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Print mode */
+@media print {
+  body {
+    background: white;
+  }
+  .form-container, .actions, #riwayat, button {
+    display: none;
+  }
+  #preview {
+    display: block;
+  }
+  @page {
+    size: A5 landscape;
+    margin: 10mm;
+  }
+}

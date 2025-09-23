@@ -18,7 +18,7 @@
     <label>Notes (opsional):</label>
     <textarea id="notes" placeholder="Catatan tambahan"></textarea>
 
-    <h3>Input Barang</h3>
+    <h3>➕ Input Barang</h3>
     <div class="barang-form">
       <input type="text" id="namaBarang" placeholder="Nama Barang">
       <input type="number" id="qty" placeholder="Qty">
@@ -27,7 +27,7 @@
         <option value="koli">koli</option>
       </select>
       <input type="text" id="keterangan" placeholder="Keterangan">
-      <button onclick="tambahBarang()">Tambah Barang</button>
+      <button class="btn-primary" onclick="tambahBarang()">Tambah Barang</button>
     </div>
 
     <!-- tabel barang sementara -->
@@ -45,15 +45,17 @@
       <tbody></tbody>
     </table>
 
-    <button onclick="generateTTM()">Generate TTM</button>
-    <button onclick="lihatRiwayat()">Riwayat TTM</button>
+    <div class="form-actions">
+      <button class="btn-success" onclick="generateTTM()">Generate TTM</button>
+      <button class="btn-warning" onclick="lihatRiwayat()">Riwayat TTM</button>
+    </div>
   </div>
 
   <!-- PREVIEW TTM -->
   <div id="preview" class="hidden">
     <div class="print-header">
       <div class="logo">
-        <img src="https://i.imgur.com/8nbxERj.jpeg" alt="Logo">
+        <img src="https://i.imgur.com/8nbxERj.jpeg" alt="Logo"> 
       </div>
       <div class="title">
         <h2>Bukti Tanda Terima</h2>
@@ -86,15 +88,15 @@
     </div>
 
     <div class="actions">
-      <button onclick="kirimTTM()">Kirim</button>
-      <button onclick="window.print()">Print</button>
-      <button onclick="closePreview()">Tutup</button>
+      <button class="btn-success" onclick="kirimTTM()">Kirim</button>
+      <button class="btn-warning" onclick="window.print()">Print</button>
+      <button class="btn-danger" onclick="closePreview()">Tutup</button>
     </div>
   </div>
 
   <!-- RIWAYAT -->
   <div id="riwayat" class="hidden">
-    <h2>Riwayat TTM</h2>
+    <h2>📑 Riwayat TTM</h2>
     <table id="tabel-riwayat">
       <thead>
         <tr>
@@ -106,7 +108,9 @@
       </thead>
       <tbody></tbody>
     </table>
-    <button onclick="closeRiwayat()">Tutup</button>
+    <div class="actions">
+      <button class="btn-danger" onclick="closeRiwayat()">Tutup</button>
+    </div>
   </div>
 
   <script src="script.js"></script>

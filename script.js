@@ -1,5 +1,5 @@
 let barangList = [];
-let currentTTM = null;
+let riwayat = JSON.parse(localStorage.getItem("riwayatTTM")) || [];
 
 // tambah barang ke tabel sementara
 function tambahBarang() {
@@ -16,27 +16,25 @@ function tambahBarang() {
   barangList.push({ nama, qty, satuan, ket });
   renderTabelBarang();
 
-  // reset input
   document.getElementById("namaBarang").value = "";
   document.getElementById("qty").value = "";
   document.getElementById("keterangan").value = "";
 }
 
-// render tabel input sementara
+// render tabel sementara
 function renderTabelBarang() {
   const tbody = document.querySelector("#tabel-barang tbody");
   tbody.innerHTML = "";
   barangList.forEach((b, i) => {
     tbody.innerHTML += `
       <tr>
-        <td>${i+1}</td>
+        <td>${i + 1}</td>
         <td>${b.nama}</td>
         <td>${b.qty}</td>
         <td>${b.satuan}</td>
         <td>${b.ket}</td>
-        <td><button onclick="hapusBarang(${i})">Hapus</button></td>
-      </tr>
-    `;
+        <td><button class="btn-danger" onclick="hapusBarang(${i})">Hapus</button></td>
+      </tr>`;
   });
 }
 
@@ -48,80 +46,100 @@ function hapusBarang(index) {
 // generate TTM
 function generateTTM() {
   if (barangList.length === 0) {
-    alert("Tambahkan minimal 1 barang dulu!");
+    alert("Tambahkan barang terlebih dahulu!");
     return;
   }
 
   const divisi = document.getElementById("divisi").value;
   const notes = document.getElementById("notes").value;
-  const nomor = "TTM-" + Date.now();
+  const ttmNumber = "TTM-" + Date.now();
+  const date = new Date().toLocaleString();
 
-  currentTTM = { nomor, divisi, notes, barang: barangList, tanggal: new Date().toLocaleString() };
-
-  document.getElementById("ttm-number").innerText = nomor;
-  JsBarcode("#barcode", nomor, { width: 2, height: 40 });
-
+  // isi preview
+  document.getElementById("ttm-number").innerText = ttmNumber;
+  document.getElementById("print-date").innerText = date;
   document.getElementById("preview-divisi").innerText = divisi;
   document.getElementById("preview-notes").innerText = notes;
 
+  // barcode
+  JsBarcode("#barcode", ttmNumber, { format: "CODE128", width: 2, height: 40 });
+
+  // isi tabel preview
   const tbody = document.querySelector("#preview-tabel tbody");
   tbody.innerHTML = "";
   barangList.forEach((b, i) => {
     tbody.innerHTML += `
       <tr>
-        <td>${i+1}</td>
+        <td>${i + 1}</td>
         <td>${b.nama}</td>
         <td>${b.qty}</td>
         <td>${b.satuan}</td>
         <td>${b.ket}</td>
-      </tr>
-    `;
+      </tr>`;
   });
 
-  document.getElementById("print-date").innerText = currentTTM.tanggal;
+  // simpan ke riwayat
+  riwayat.push({ ttmNumber, divisi, date, barangList });
+  localStorage.setItem("riwayatTTM", JSON.stringify(riwayat));
 
   document.getElementById("preview").classList.remove("hidden");
 }
 
-function closePreview() {
-  document.getElementById("preview").classList.add("hidden");
+// kirim TTM
+function kirimTTM() {
+  alert("TTM berhasil dikirim!");
+  closePreview();
 }
 
-// simpan ke riwayat
-function kirimTTM() {
-  if (!currentTTM) return;
-  let riwayat = JSON.parse(localStorage.getItem("riwayatTTM")) || [];
-  riwayat.push(currentTTM);
-  localStorage.setItem("riwayatTTM", JSON.stringify(riwayat));
-  alert("TTM berhasil disimpan!");
+// tutup preview
+function closePreview() {
+  document.getElementById("preview").classList.add("hidden");
+  barangList = [];
+  renderTabelBarang();
 }
 
 // tampilkan riwayat
 function lihatRiwayat() {
-  const data = JSON.parse(localStorage.getItem("riwayatTTM")) || [];
   const tbody = document.querySelector("#tabel-riwayat tbody");
   tbody.innerHTML = "";
-  data.forEach((d, i) => {
+  riwayat.forEach((r, i) => {
     tbody.innerHTML += `
       <tr>
-        <td>${d.nomor}</td>
-        <td>${d.divisi}</td>
-        <td>${d.tanggal}</td>
-        <td><button onclick="detailRiwayat(${i})">Detail</button></td>
-      </tr>
-    `;
+        <td>${r.ttmNumber}</td>
+        <td>${r.divisi}</td>
+        <td>${r.date}</td>
+        <td><button class="btn-primary" onclick="lihatDetail(${i})">Lihat</button></td>
+      </tr>`;
   });
   document.getElementById("riwayat").classList.remove("hidden");
 }
 
-function closeRiwayat() {
+function lihatDetail(i) {
+  const r = riwayat[i];
+  document.getElementById("ttm-number").innerText = r.ttmNumber;
+  document.getElementById("print-date").innerText = r.date;
+  document.getElementById("preview-divisi").innerText = r.divisi;
+  document.getElementById("preview-notes").innerText = "";
+
+  JsBarcode("#barcode", r.ttmNumber, { format: "CODE128", width: 2, height: 40 });
+
+  const tbody = document.querySelector("#preview-tabel tbody");
+  tbody.innerHTML = "";
+  r.barangList.forEach((b, i) => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${b.nama}</td>
+        <td>${b.qty}</td>
+        <td>${b.satuan}</td>
+        <td>${b.ket}</td>
+      </tr>`;
+  });
+
+  document.getElementById("preview").classList.remove("hidden");
   document.getElementById("riwayat").classList.add("hidden");
 }
 
-// detail riwayat
-function detailRiwayat(index) {
-  const data = JSON.parse(localStorage.getItem("riwayatTTM")) || [];
-  currentTTM = data[index];
-  barangList = currentTTM.barang;
-  generateTTM();
+function closeRiwayat() {
+  document.getElementById("riwayat").classList.add("hidden");
 }
